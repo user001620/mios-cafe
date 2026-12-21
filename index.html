@@ -1,38 +1,67 @@
 
+
+
+
+
+
 <!DOCTYPE html>
 <html>
 <head>
   <title>MIOS CAFE</title>
 </head>
 <body bgcolor="#DDE8D5">
+
 <center>
+
 <h3>
 <a href="index.html">Ana Sayfa</a> |
 <a href="hakkimizda.html">Hakkımızda</a> |
 <a href="menu.html">Menümüz</a> |
 <a href="galeri.html">Galeri</a>
 </h3>
+
 <hr>
 
 <h1>MIOS CAFE</h1>
 <h2>Kafemize Hoş Geldiniz!</h2>
 
 <h2>Hakkımızda</h2>
+<p>Kafemizde kahve ve tatlı çeşitleri bulunmaktadır.</p>
 
 <h2>Fotoğraf Galerimiz</h2>
 
 <fieldset>
-    <legend>MIOS CAFE GALERİ</legend>
+<legend>MIOS CAFE GALERİ</legend>
 
-    <img src="kafe.jpg" width="300" height="200">
-    <img src="kafe2.jpg" width="300" height="200">
-    <img src="kafe3.jpg" width="300" height="200">
+<img id="foto" src="kafe.jpg" width="400" height="250">
+
+<br><br>
+
+<button onclick="sonrakiFoto()">Sonraki Fotoğraf</button>
 
 </fieldset>
 
-<p>Kafemizde kahve ve tatlı çeşitleri bulunmaktadır.</p>
+<script>
+var fotograflar = ["kafe.jpg", "kafe2.jpg", "kafe3.jpg"];
+var sira = 0;
+
+function sonrakiFoto() {
+    sira = sira + 1;
+
+    if (sira == 3) {
+        sira = 0;
+    }
+
+    document.getElementById("foto").src = fotograflar[sira];
+}
+
+setInterval(sonrakiFoto, 3000);
+</script>
 
 <h2>Menümüz</h2>
+
+<details>
+<summary>Menüyü Görmek İçin Tıklayın</summary>
 
 <p>Türk Kahvesi - 80 TL</p>
 <p>Latte - 100 TL</p>
@@ -45,14 +74,17 @@
 <p>Magnolia - 120 TL</p>
 <p>Waffle - 150 TL</p>
 
+</details>
+
 <h2>İletişim</h2>
-<h2>Konumumuz</h2>
+
 <h2>Çalışma Saatlerimiz</h2>
 <p>Hafta içi: 09.00 - 22.00</p>
 <p>Hafta sonu: 10.00 - 23.00</p>
- 
+
 <h2>Konumumuz</h2>
 <p>Adres: Ömer Hayyam Sokak, Beyoğlu / İstanbul</p>
+
 <p>Sizleri kafemizde ağırlamaktan mutluluk duyarız!</p>
 
 <p>
@@ -64,21 +96,19 @@ Haritada Bizi Bulun
 <p>Telefon: Henüz hizmete açılmadı.</p>
 <p>Instagram: @mioscafe</p>
 
-</center>
-
 <h2>MIOS CAFE'yi Değerlendirin</h2>
 <p>Bize kaç yıldız verirsiniz?</p>
 
 <form>
-    <select>
-        <option>⭐ 5 Yıldız</option>
-        <option>⭐ 4 Yıldız</option>
-        <option>⭐ 3 Yıldız</option>
-        <option>⭐ 2 Yıldız</option>
-        <option>⭐ 1 Yıldız</option>
-    </select>
-    <br><br>
-    <input type="submit" value="Puan Ver">
+<select>
+<option>⭐ 5 Yıldız</option>
+<option>⭐ 4 Yıldız</option>
+<option>⭐ 3 Yıldız</option>
+<option>⭐ 2 Yıldız</option>
+<option>⭐ 1 Yıldız</option>
+</select>
+<br><br>
+<input type="submit" value="Puan Ver">
 </form>
 
 <h2>Müşteri Yorumları</h2>
@@ -93,8 +123,10 @@ Haritada Bizi Bulun
 <p>🎉 Öğrencilere özel %10 indirim!</p>
 
 <hr>
+
 <p>© 2026 MIOS CAFE - Tüm Hakları Saklıdır.</p>
 <p>Bizi tercih ettiğiniz için teşekkür ederiz!</p>
 
+</center>
 </body>
 </html>
